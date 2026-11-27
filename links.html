@@ -19,7 +19,7 @@
     :root {
       --bg: #0d1117; --card: #161b22; --border: #30363d;
       --accent: #58a6ff; --accent2: #3fb950; --text: #e6edf3;
-      --muted: #8b949e; --warning: #f85149; --gold: #e3b341;
+      --muted: #a6b0bb; --warning: #f85149; --gold: #e3b341;
       --purple: #bc8cff; --teal: #39d353; --orange: #f78166;
       --red: #ff7b72; --blue: #79c0ff; --green: #3fb950;
     }
@@ -29,6 +29,8 @@
     header { max-width: 1100px; margin: 0 auto 1rem; text-align: center; }
     h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; }
     .header-sub { color: var(--muted); font-size: 0.85rem; }
+    .category-count { color: #a99b7c; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 400; white-space: nowrap; }
+    .entry-count { color: #ffd84d; opacity: 0.86; font-size: 0.7rem; font-weight: 500; letter-spacing: 0; }
     .search-wrap { max-width: 1100px; margin: 0 auto 1.2rem; position: relative; }
     .search-wrap input { width: 100%; padding: 0.65rem 1rem 0.65rem 2.6rem;
       background: var(--card); border: 1px solid var(--border); border-radius: 8px;
@@ -61,7 +63,7 @@
     .link-card.hidden { display: none; }
     .link-name { font-size: 0.78rem; font-weight: 500; line-height: 1.3;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .link-url { font-size: 0.68rem; color: var(--muted);
+    .link-url { font-size: 0.68rem; color: #a7c9ae;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .sub-divider { grid-column: 1 / -1; font-size: 0.7rem; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
@@ -74,11 +76,13 @@
     .footer-nav a:hover { border-color: var(--accent); }
     .version-bar { max-width: 1100px; margin: 1rem auto 0;
       text-align: center; font-size: 0.72rem; color: var(--muted); }
-  </style>
+    .version-time { color: #39c96e; font-weight: 700; font-size: 0.8rem; }
+    footer { background: var(--card); border-top: 1px solid var(--border); text-align: center; padding: 1.25rem; color: var(--muted); font-size: 0.85rem; max-width: 1100px; margin: 1.5rem auto 0; }
+</style>
 </head>
 <body>
 <header>
-  <h1>🔗 Nützliche Links</h1>
+  <h1>🔗 Nützliche Links <span class="category-count" id="categoryCount"></span></h1>
   <p class="header-sub">Alle wichtigen Links kompakt auf einen Blick</p>
 </header>
 <div class="search-wrap">
@@ -91,17 +95,17 @@
   <div class="cat-section">
     <h2 class="cat-title c-red">🚨 NOTFALL &amp; NOTDIENST</h2>
     <div class="card-grid">
-      <a href="https://www.116117.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">116117 – Ärztlicher Bereitschaftsdienst</span><span class="link-url">www.116117.de</span></a>
       <a href="https://112.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">112.lu – Notrufe Luxemburg (112 / 113)</span><span class="link-url">112.lu/de</span></a>
-      <a href="https://police.public.lu/de.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">Polizei Luxemburg – Notruf 113</span><span class="link-url">police.public.lu/de.html</span></a>
-      <a href="https://www.unimedizin-mainz.de/giz" target="_blank" rel="noopener" class="link-card"><span class="link-name">Giftnotruf Saarland – 06131 / 19240</span><span class="link-url">www.unimedizin-mainz.de/giz</span></a>
-      <a href="https://online.telefonseelsorge.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Telefonseelsorge – 0800 111 0 111</span><span class="link-url">online.telefonseelsorge.de</span></a>
-      <a href="https://www.aponet.de/notdienstsuche/66663-Merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">Apothekennotdienst Merzig – PLZ 66663</span><span class="link-url">www.aponet.de/notdienstsuche/66663-Merzig</span></a>
-      <a href="https://www.pharmacie.lu" target="_blank" rel="noopener" class="link-card"><span class="link-name">Pharmacie.lu – Apothekensuche Luxemburg</span><span class="link-url">www.pharmacie.lu</span></a>
-      <a href="https://www.editus.lu/de/diensthabenden-apotheken" target="_blank" rel="noopener" class="link-card"><span class="link-name">Editus – Notdienst-Apotheken Luxemburg</span><span class="link-url">www.editus.lu/de/diensthabenden-apotheken</span></a>
-      <a href="https://www.adac.de/der-adac/pannenhilfe" target="_blank" rel="noopener" class="link-card"><span class="link-name">ADAC Pannenhilfe – 0800 5 10 11 12</span><span class="link-url">www.adac.de/der-adac/pannenhilfe</span></a>
+      <a href="https://www.116117.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">116117 – Ärztlicher Bereitschaftsdienst</span><span class="link-url">www.116117.de</span></a>
       <a href="https://www.acl.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ACL Luxemburg – Pannenhilfe</span><span class="link-url">www.acl.lu/de</span></a>
+      <a href="https://www.adac.de/der-adac/pannenhilfe" target="_blank" rel="noopener" class="link-card"><span class="link-name">ADAC Pannenhilfe – 0800 5 10 11 12</span><span class="link-url">www.adac.de/der-adac/pannenhilfe</span></a>
+      <a href="https://www.aponet.de/notdienstsuche/66663-Merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">Apothekennotdienst Merzig – PLZ 66663</span><span class="link-url">www.aponet.de/notdienstsuche/66663-Merzig</span></a>
+      <a href="https://www.editus.lu/de/diensthabenden-apotheken" target="_blank" rel="noopener" class="link-card"><span class="link-name">Editus – Notdienst-Apotheken Luxemburg</span><span class="link-url">www.editus.lu/de/diensthabenden-apotheken</span></a>
+      <a href="https://www.unimedizin-mainz.de/giz" target="_blank" rel="noopener" class="link-card"><span class="link-name">Giftnotruf Saarland – 06131 / 19240</span><span class="link-url">www.unimedizin-mainz.de/giz</span></a>
       <a href="https://www.sperr-notruf.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Karte sperren – Sperr-Notruf 116 116</span><span class="link-url">www.sperr-notruf.de</span></a>
+      <a href="https://www.pharmacie.lu" target="_blank" rel="noopener" class="link-card"><span class="link-name">Pharmacie.lu – Apothekensuche Luxemburg</span><span class="link-url">www.pharmacie.lu</span></a>
+      <a href="https://police.public.lu/de.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">Polizei Luxemburg – Notruf 113</span><span class="link-url">police.public.lu/de.html</span></a>
+      <a href="https://online.telefonseelsorge.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Telefonseelsorge – 0800 111 0 111</span><span class="link-url">online.telefonseelsorge.de</span></a>
     </div>
   </div>
   <!-- 📰 NACHRICHTEN &amp; INFO -->
@@ -113,60 +117,72 @@
       <a href="https://www.evz.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Europäisches Verbraucherzentrum (EVZ)</span><span class="link-url">www.evz.de</span></a>
       <a href="https://www.n-tv.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">n-tv</span><span class="link-url">www.n-tv.de</span></a>
       <a href="https://www.merzig.de/rathaus-buergerservice/neues-aus-merzig/" target="_blank" rel="noopener" class="link-card"><span class="link-name">Neues aus Merzig</span><span class="link-url">www.merzig.de/rathaus-buergerservice/neues-aus-merzig/</span></a>
-      <a href="https://www.sr.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Saarländischer Rundfunk (SR)</span><span class="link-url">www.sr.de</span></a>
       <a href="https://www.saarbruecker-zeitung.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Saarbrücker Zeitung</span><span class="link-url">www.saarbruecker-zeitung.de</span></a>
+      <a href="https://www.sr.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Saarländischer Rundfunk (SR)</span><span class="link-url">www.sr.de</span></a>
       <a href="https://www.merzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Stadt Merzig</span><span class="link-url">www.merzig.de</span></a>
       <a href="https://www.stiftung-warentest.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Stiftung Warentest</span><span class="link-url">www.stiftung-warentest.de</span></a>
       <a href="https://www.tagesschau.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Tagesschau</span><span class="link-url">www.tagesschau.de</span></a>
-      <a href="https://www.wochenspiegelonline.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Wochenspiegel Saarland</span><span class="link-url">www.wochenspiegelonline.de</span></a>
       <a href="https://www.wetter.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Wetter.com</span><span class="link-url">www.wetter.com</span></a>
+      <a href="https://www.wochenspiegelonline.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Wochenspiegel Saarland</span><span class="link-url">www.wochenspiegelonline.de</span></a>
     </div>
   </div>
   <!-- 🔧 NÜTZLICHES -->
   <div class="cat-section">
     <h2 class="cat-title c-teal">🔧 NÜTZLICHES</h2>
     <div class="card-grid">
+      <a href="https://www.benzinpreis-blitz.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Benzinpreis-Blitz</span><span class="link-url">www.benzinpreis-blitz.de</span></a>
+      <a href="https://browserbench.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">BrowserBench (Browser-Geschwindigkeitstest)</span><span class="link-url">browserbench.org</span></a>
+      <a href="https://www.clever-tanken.de/tankstellen/umkreis-merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">Clever Tanken Merzig</span><span class="link-url">www.clever-tanken.de/tankstellen/umkreis-merzig</span></a>
+      <a href="https://correctiv.org/faktencheck/" target="_blank" rel="noopener" class="link-card"><span class="link-name">CORRECTIV Faktencheck</span><span class="link-url">correctiv.org/faktencheck/</span></a>
       <a href="https://www.deepl.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">DeepL Übersetzer</span><span class="link-url">www.deepl.com</span></a>
       <a href="https://www.duckduckgo.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">DuckDuckGo</span><span class="link-url">www.duckduckgo.com</span></a>
       <a href="https://www.google.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Google</span><span class="link-url">www.google.de</span></a>
       <a href="https://translate.google.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Google Übersetzer</span><span class="link-url">translate.google.com</span></a>
-      <a href="https://www.metager.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MetaGer (deutsche Datenschutz-Suche)</span><span class="link-url">www.metager.de</span></a>
-      <a href="https://www.tellows.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Tellows (Rufnummern-Auskunft)</span><span class="link-url">www.tellows.de</span></a>
-      <a href="https://www.benzinpreis-blitz.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Benzinpreis-Blitz</span><span class="link-url">www.benzinpreis-blitz.de</span></a>
-      <a href="https://www.clever-tanken.de/tankstellen/umkreis-merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">Clever Tanken Merzig</span><span class="link-url">www.clever-tanken.de/tankstellen/umkreis-merzig</span></a>
-      <a href="https://www.tanke-guenstig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Tanke Günstig</span><span class="link-url">www.tanke-guenstig.de</span></a>
-      <a href="https://browserbench.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">BrowserBench (Browser-Geschwindigkeitstest)</span><span class="link-url">browserbench.org</span></a>
+      <a href="https://www.klack.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Klack – Fernsehprogramm</span><span class="link-url">www.klack.de</span></a>
       <a href="https://test.libreqos.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">LibreQoS (Bufferbloat- &amp; Netzwerktest)</span><span class="link-url">test.libreqos.com</span></a>
+      <a href="https://www.metager.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MetaGer (deutsche Datenschutz-Suche)</span><span class="link-url">www.metager.de</span></a>
+      <a href="https://www.myoem.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MyOEM (Software-Lizenzen)</span><span class="link-url">www.myoem.de</span></a>
       <a href="https://www.nperf.com/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">nPerf (Internet-Geschwindigkeitstest)</span><span class="link-url">www.nperf.com/de</span></a>
+      <a href="https://www.onlinestreet.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Onlinestreet (Straßenansicht)</span><span class="link-url">www.onlinestreet.de</span></a>
       <a href="https://openspeedtest.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">OpenSpeedtest</span><span class="link-url">openspeedtest.com</span></a>
       <a href="https://speedof.me/m" target="_blank" rel="noopener" class="link-card"><span class="link-name">Speedof.me (Internetgeschwindigkeit)</span><span class="link-url">speedof.me/m</span></a>
-      <a href="https://pass.telekom.de/" target="_blank" rel="noopener" class="link-card"><span class="link-name">Telekom Pass (Datenvolumen)</span><span class="link-url">pass.telekom.de/</span></a>
-      <a href="https://www.tecson.de/de/heizoelpreise.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">TECSON – Heizölpreise</span><span class="link-url">www.tecson.de/de/heizoelpreise.html</span></a>
-      <a href="https://www.klack.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Klack – Fernsehprogramm</span><span class="link-url">www.klack.de</span></a>
-      <a href="https://www.worldometers.info/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Worldometers (Weltstatistiken live)</span><span class="link-url">www.worldometers.info/de</span></a>
-      <a href="https://www.onlinestreet.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Onlinestreet (Straßenansicht)</span><span class="link-url">www.onlinestreet.de</span></a>
-      <a href="https://www.myoem.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MyOEM (Software-Lizenzen)</span><span class="link-url">www.myoem.de</span></a>
-      <a href="https://who.is" target="_blank" rel="noopener" class="link-card"><span class="link-name">WHO.is (Domain-Eigentümer)</span><span class="link-url">who.is</span></a>
-      <a href="https://correctiv.org/faktencheck/" target="_blank" rel="noopener" class="link-card"><span class="link-name">CORRECTIV Faktencheck</span><span class="link-url">correctiv.org/faktencheck/</span></a>
       <a href="https://swrfakefinder.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">SWR Fakefinder</span><span class="link-url">swrfakefinder.de</span></a>
+      <a href="https://www.tanke-guenstig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Tanke Günstig</span><span class="link-url">www.tanke-guenstig.de</span></a>
+      <a href="https://www.tecson.de/de/heizoelpreise.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">TECSON – Heizölpreise</span><span class="link-url">www.tecson.de/de/heizoelpreise.html</span></a>
+      <a href="https://pass.telekom.de/" target="_blank" rel="noopener" class="link-card"><span class="link-name">Telekom Pass (Datenvolumen)</span><span class="link-url">pass.telekom.de/</span></a>
+      <a href="https://www.tellows.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Tellows (Rufnummern-Auskunft)</span><span class="link-url">www.tellows.de</span></a>
+      <a href="https://who.is" target="_blank" rel="noopener" class="link-card"><span class="link-name">WHO.is (Domain-Eigentümer)</span><span class="link-url">who.is</span></a>
       <a href="https://www.wikipedia.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">Wikipedia</span><span class="link-url">www.wikipedia.org</span></a>
+      <a href="https://www.worldometers.info/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Worldometers (Weltstatistiken live)</span><span class="link-url">www.worldometers.info/de</span></a>
+    </div>
+  </div>
+  <!-- 🔐 DIGITALE SICHERHEIT -->
+  <div class="cat-section">
+    <h2 class="cat-title c-purple">🔐 DIGITALE SICHERHEIT</h2>
+    <div class="card-grid">
+      <div class="sub-divider">📧 E-Mail</div>
+      <a href="https://mail.de/de/" target="_blank" rel="noopener" class="link-card"><span class="link-name">mail.de</span><span class="link-url">mail.de/de/</span></a>
+      <div class="sub-divider">🔑 Passwörter</div>
+      <a href="https://proton.me/de/pass" target="_blank" rel="noopener" class="link-card"><span class="link-name">Proton Pass</span><span class="link-url">proton.me/de/pass</span></a>
+      <div class="sub-divider">🌐 VPN-Dienste</div>
+      <a href="https://nordvpn.com/" target="_blank" rel="noopener" class="link-card"><span class="link-name">NordVPN</span><span class="link-url">nordvpn.com</span></a>
     </div>
   </div>
   <!-- 🧠 KÜNSTLICHE INTELLIGENZ -->
   <div class="cat-section">
     <h2 class="cat-title c-purple">🧠 KÜNSTLICHE INTELLIGENZ</h2>
     <div class="card-grid">
+      <a href="https://artificialanalysis.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Artificial Analysis (KI-Vergleich)</span><span class="link-url">artificialanalysis.ai</span></a>
       <a href="https://chat.openai.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">ChatGPT</span><span class="link-url">chat.openai.com</span></a>
+      <a href="https://chathub.gg" target="_blank" rel="noopener" class="link-card"><span class="link-name">ChatHub (mehrere KI gleichzeitig)</span><span class="link-url">chathub.gg</span></a>
       <a href="https://claude.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Claude</span><span class="link-url">claude.ai</span></a>
+      <a href="https://felo.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Felo AI (KI-Suchmaschine)</span><span class="link-url">felo.ai</span></a>
+      <a href="https://groq.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Groq (extrem schnelle KI-Inferenz)</span><span class="link-url">groq.com</span></a>
+      <a href="https://www.buzzwoo.de/artificial-intelligence" target="_blank" rel="noopener" class="link-card"><span class="link-name">KI Compass (100+ Modelle)</span><span class="link-url">www.buzzwoo.de/artificial-intelligence</span></a>
       <a href="https://chat.mistral.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Le Chat (Mistral AI)</span><span class="link-url">chat.mistral.ai</span></a>
       <a href="https://lmarena.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">LM Arena (KI-Modelle vergleichen)</span><span class="link-url">lmarena.ai</span></a>
       <a href="https://mammouth.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Mammouth AI</span><span class="link-url">mammouth.ai</span></a>
       <a href="https://www.perplexity.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Perplexity</span><span class="link-url">www.perplexity.ai</span></a>
-      <a href="https://chathub.gg" target="_blank" rel="noopener" class="link-card"><span class="link-name">ChatHub (mehrere KI gleichzeitig)</span><span class="link-url">chathub.gg</span></a>
-      <a href="https://felo.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Felo AI (KI-Suchmaschine)</span><span class="link-url">felo.ai</span></a>
-      <a href="https://groq.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Groq (extrem schnelle KI-Inferenz)</span><span class="link-url">groq.com</span></a>
-      <a href="https://www.buzzwoo.de/artificial-intelligence" target="_blank" rel="noopener" class="link-card"><span class="link-name">KI Compass (100+ Modelle)</span><span class="link-url">www.buzzwoo.de/artificial-intelligence</span></a>
-      <a href="https://artificialanalysis.ai" target="_blank" rel="noopener" class="link-card"><span class="link-name">Artificial Analysis (KI-Vergleich)</span><span class="link-url">artificialanalysis.ai</span></a>
       <a href="https://poe.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Poe (viele KI-Modelle)</span><span class="link-url">poe.com</span></a>
       <a href="https://replit.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Replit AI (KI-Coding)</span><span class="link-url">replit.com</span></a>
     </div>
@@ -180,8 +196,8 @@
       <a href="https://www.flixbus.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">FlixBus</span><span class="link-url">www.flixbus.de</span></a>
       <a href="https://maps.google.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Google Maps</span><span class="link-url">maps.google.com</span></a>
       <a href="https://www.mobiliteit.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Mobiliteit.lu (ÖPNV Luxemburg)</span><span class="link-url">www.mobiliteit.lu/de</span></a>
-      <a href="https://maps.google.com/?q=Montclair+Reiseb%C3%BCro+Merzig+Schankstra%C3%9Fe+1" target="_blank" rel="noopener" class="link-card"><span class="link-name">Reisebüro montClaire Merzig</span><span class="link-url">maps.google.com/?q=Montclair+Reiseb%C3%BCro+Merzig+Schankstra%C3%9Fe+1</span></a>
       <a href="https://www.holiday-reisen-krings.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Reisebüro Krings Merzig</span><span class="link-url">www.holiday-reisen-krings.de</span></a>
+      <a href="https://maps.google.com/?q=Montclair+Reiseb%C3%BCro+Merzig+Schankstra%C3%9Fe+1" target="_blank" rel="noopener" class="link-card"><span class="link-name">Reisebüro montClaire Merzig</span><span class="link-url">maps.google.com/?q=Montclair+Reiseb%C3%BCro+Merzig+Schankstra%C3%9Fe+1</span></a>
       <a href="https://www.saarfahrplan.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Saarfahrplan (Bus &amp; Bahn Saarland)</span><span class="link-url">www.saarfahrplan.de</span></a>
       <a href="https://www.tui.com/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">TUI Reisen</span><span class="link-url">www.tui.com/de</span></a>
     </div>
@@ -190,13 +206,13 @@
   <div class="cat-section">
     <h2 class="cat-title c-red">📺 STREAMING &amp; MEDIATHEK</h2>
     <div class="card-grid">
-      <a href="https://www.ardmediathek.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ARD Mediathek</span><span class="link-url">www.ardmediathek.de</span></a>
       <a href="https://www.ardaudiothek.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ARD Audiothek</span><span class="link-url">www.ardaudiothek.de</span></a>
+      <a href="https://www.ardmediathek.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ARD Mediathek</span><span class="link-url">www.ardmediathek.de</span></a>
       <a href="https://www.joyn.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Joyn</span><span class="link-url">www.joyn.de</span></a>
-      <a href="https://www.waipu.tv" target="_blank" rel="noopener" class="link-card"><span class="link-name">waipu.tv</span><span class="link-url">www.waipu.tv</span></a>
       <a href="https://www.magentatv.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MagentaTV</span><span class="link-url">www.magentatv.de</span></a>
       <a href="https://www.netflix.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">Netflix</span><span class="link-url">www.netflix.com</span></a>
       <a href="https://www.sr-mediathek.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">SR Mediathek Saarland</span><span class="link-url">www.sr-mediathek.de</span></a>
+      <a href="https://www.waipu.tv" target="_blank" rel="noopener" class="link-card"><span class="link-name">waipu.tv</span><span class="link-url">www.waipu.tv</span></a>
       <a href="https://zattoo.com/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Zattoo (Live-TV)</span><span class="link-url">zattoo.com/de</span></a>
       <a href="https://www.zdf.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ZDF Mediathek</span><span class="link-url">www.zdf.de</span></a>
     </div>
@@ -210,11 +226,11 @@
       <a href="https://daroberto-ristorante.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Da Roberto – Zum Skipper</span><span class="link-url">daroberto-ristorante.de</span></a>
       <a href="https://www.ellerhof.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Ellerhof Merzig</span><span class="link-url">www.ellerhof.de</span></a>
       <a href="https://maps.google.com/?q=Griechisches+Restaurant+Zur+Stadthalle+Merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">Grieche Stadthalle Merzig</span><span class="link-url">maps.google.com/?q=Griechisches+Restaurant+Zur+Stadthalle+Merzig</span></a>
-      <a href="https://www.kolpinghausmerzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Kolpinghaus Merzig</span><span class="link-url">www.kolpinghausmerzig.de</span></a>
       <a href="https://www.restaurant-kolorit.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Kolorit Merzig</span><span class="link-url">www.restaurant-kolorit.de</span></a>
-      <a href="https://www.wirtshaus-zur-saar.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Wirtshaus zur Saar</span><span class="link-url">www.wirtshaus-zur-saar.de</span></a>
+      <a href="https://www.kolpinghausmerzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Kolpinghaus Merzig</span><span class="link-url">www.kolpinghausmerzig.de</span></a>
       <a href="https://roemer-merzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Römer Merzig</span><span class="link-url">roemer-merzig.de</span></a>
       <a href="https://sant-angelo.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Sant&#x27;Angelo (Ristorante &amp; Pizzeria)</span><span class="link-url">sant-angelo.de</span></a>
+      <a href="https://www.wirtshaus-zur-saar.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Wirtshaus zur Saar</span><span class="link-url">www.wirtshaus-zur-saar.de</span></a>
     </div>
   </div>
   <!-- 🎮 FREIZEIT MERZIG -->
@@ -244,20 +260,20 @@
       <a href="https://www.shg-kliniken.de/voelklingen/" target="_blank" rel="noopener" class="link-card"><span class="link-name">SHG-Kliniken Völklingen</span><span class="link-url">www.shg-kliniken.de/voelklingen/</span></a>
       <div class="sub-divider">🔵 Sonstiges</div>
       <a href="https://www.aok.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">AOK</span><span class="link-url">www.aok.de</span></a>
-      <a href="https://www.barmer.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Barmer Krankenkasse</span><span class="link-url">www.barmer.de</span></a>
-      <a href="https://www.ikk-suedwest.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">IKK Südwest</span><span class="link-url">www.ikk-suedwest.de</span></a>
-      <a href="https://www.tk.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Techniker Krankenkasse</span><span class="link-url">www.tk.de</span></a>
       <a href="https://www.apotheken-umschau.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Apotheken-Umschau</span><span class="link-url">www.apotheken-umschau.de</span></a>
+      <a href="https://www.barmer.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Barmer Krankenkasse</span><span class="link-url">www.barmer.de</span></a>
       <a href="https://www.caritas-saar-hochwald.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Caritas Saar-Hochwald</span><span class="link-url">www.caritas-saar-hochwald.de</span></a>
       <a href="https://www.doctolib.de/allgemeinmedizin/merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">DocToLib Merzig (Termine)</span><span class="link-url">www.doctolib.de/allgemeinmedizin/merzig</span></a>
       <a href="https://gesundheitscampus-merzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Gesundheitscampus Merzig</span><span class="link-url">gesundheitscampus-merzig.de</span></a>
       <a href="https://www.hautmedizin-saar.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Hautmedizin Saar (Gesundheitscampus)</span><span class="link-url">www.hautmedizin-saar.de</span></a>
       <a href="https://hno-kulas.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">HNO-Praxis Dr. Kulas Merzig</span><span class="link-url">hno-kulas.de</span></a>
+      <a href="https://www.ikk-suedwest.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">IKK Südwest</span><span class="link-url">www.ikk-suedwest.de</span></a>
       <a href="https://ihr-hausarzt-merzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MVZ Hausarzt Merzig</span><span class="link-url">ihr-hausarzt-merzig.de</span></a>
       <a href="https://ihr-hausarzt-stadthalle.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">MVZ Hausarzt Stadthalle</span><span class="link-url">ihr-hausarzt-stadthalle.de</span></a>
       <a href="https://www.praxis-kessler.info" target="_blank" rel="noopener" class="link-card"><span class="link-name">MVZ Hautarzt Dr. Kessler</span><span class="link-url">www.praxis-kessler.info</span></a>
       <a href="https://www.netdoktor.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">NetDoktor (Symptom-Checker)</span><span class="link-url">www.netdoktor.de</span></a>
       <a href="https://maps.google.com/?q=Orthop%C3%A4de+Torstra%C3%9Fe+28+Merzig" target="_blank" rel="noopener" class="link-card"><span class="link-name">Orthopäde Merzig (Torstr. 28)</span><span class="link-url">maps.google.com/?q=Orthop%C3%A4de+Torstra%C3%9Fe+28+Merzig</span></a>
+      <a href="https://www.tk.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Techniker Krankenkasse</span><span class="link-url">www.tk.de</span></a>
       <a href="https://x-care.de/standorte/merzig-stadtmitte/" target="_blank" rel="noopener" class="link-card"><span class="link-name">Xcare Merzig (Radiologie)</span><span class="link-url">x-care.de/standorte/merzig-stadtmitte/</span></a>
       <a href="https://x-care.de/standorte/" target="_blank" rel="noopener" class="link-card"><span class="link-name">Xcare Saarland – alle Standorte</span><span class="link-url">x-care.de/standorte/</span></a>
     </div>
@@ -269,8 +285,8 @@
       <a href="https://www.seniorenbuero-merzig.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">AG Altenhilfe / Seniorenbüro Merzig</span><span class="link-url">www.seniorenbuero-merzig.de</span></a>
       <a href="https://www.arbeitsagentur.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Bundesagentur für Arbeit</span><span class="link-url">www.arbeitsagentur.de</span></a>
       <a href="https://www.bundesregierung.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Bundesregierung</span><span class="link-url">www.bundesregierung.de</span></a>
-      <a href="https://www.elster.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ELSTER (Steuer)</span><span class="link-url">www.elster.de</span></a>
       <a href="https://www.merzig.de/rathaus-buergerservice/dienststellen/sicherheit-und-buerge" target="_blank" rel="noopener" class="link-card"><span class="link-name">Einwohnermeldeamt / Bürgerbüro Merzig</span><span class="link-url">www.merzig.de/rathaus-buergerservice/dienststellen/sicherheit-und-buerge</span></a>
+      <a href="https://www.elster.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">ELSTER (Steuer)</span><span class="link-url">www.elster.de</span></a>
       <a href="https://www.saarland.de/mfw/DE/portale/steuernundfinanzaemter/finanzaemter/finanz" target="_blank" rel="noopener" class="link-card"><span class="link-name">Finanzamt Merzig</span><span class="link-url">www.saarland.de/mfw/DE/portale/steuernundfinanzaemter/finanzaemter/finanz</span></a>
       <a href="https://www.merzig-wadern.de/Zulassung-Verkehr/Fahrerlaubnisrecht/F%C3%BChrerschein" target="_blank" rel="noopener" class="link-card"><span class="link-name">Führerscheinstelle</span><span class="link-url">www.merzig-wadern.de/Zulassung-Verkehr/Fahrerlaubnisrecht/F%C3%BChrerschein</span></a>
       <a href="https://www.jobcenter-merzig-wadern.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">Jobcenter Merzig-Wadern</span><span class="link-url">www.jobcenter-merzig-wadern.de</span></a>
@@ -327,13 +343,13 @@
     <h2 class="cat-title c-gold">🇱🇺 LUXEMBURG</h2>
     <div class="card-grid">
       <a href="https://www.spritpreise.lu" target="_blank" rel="noopener" class="link-card"><span class="link-name">⛽ Spritpreise.lu</span><span class="link-url">www.spritpreise.lu</span></a>
-      <a href="https://www.bee-secure.lu/de/" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 BEE SECURE (Internet-Sicherheit LU)</span><span class="link-url">www.bee-secure.lu/de/</span></a>
-      <a href="https://www.diegrenzgaenger.lu" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 Die Grenzgänger (News, Steuern, Jobs)</span><span class="link-url">www.diegrenzgaenger.lu</span></a>
       <a href="https://www.adem.public.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 ADEM (Arbeitsverwaltung)</span><span class="link-url">www.adem.public.lu/de</span></a>
+      <a href="https://www.bee-secure.lu/de/" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 BEE SECURE (Internet-Sicherheit LU)</span><span class="link-url">www.bee-secure.lu/de/</span></a>
       <a href="https://www.ccss.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 CCSS (Sozialversicherung)</span><span class="link-url">www.ccss.lu/de</span></a>
-      <a href="https://cns.public.lu/de.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 CNS (Gesundheitskasse)</span><span class="link-url">cns.public.lu/de.html</span></a>
       <a href="https://cnap.public.lu/de.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 CnAP (Rentenversicherung)</span><span class="link-url">cnap.public.lu/de.html</span></a>
+      <a href="https://cns.public.lu/de.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 CNS (Gesundheitskasse)</span><span class="link-url">cns.public.lu/de.html</span></a>
       <a href="https://www.creos.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 Creos (Gas- &amp; Stromnetz)</span><span class="link-url">www.creos.lu/de</span></a>
+      <a href="https://www.diegrenzgaenger.lu" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 Die Grenzgänger (News, Steuern, Jobs)</span><span class="link-url">www.diegrenzgaenger.lu</span></a>
       <a href="https://www.dkv.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 DKV Luxembourg (Zusatzkrankenversicherung)</span><span class="link-url">www.dkv.lu/de</span></a>
       <a href="https://www.enovos.lu/de" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 Enovos (Energie)</span><span class="link-url">www.enovos.lu/de</span></a>
       <a href="https://guichet.public.lu/de/citoyens.html" target="_blank" rel="noopener" class="link-card"><span class="link-name">🏛 Guichet.lu (Bürgerportal)</span><span class="link-url">guichet.public.lu/de/citoyens.html</span></a>
@@ -349,31 +365,35 @@
   <div class="cat-section">
     <h2 class="cat-title c-purple">🔍 KURIOSES</h2>
     <div class="card-grid">
-      <a href="https://www.ourworldindata.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Our World in Data</span><span class="link-url">www.ourworldindata.org</span></a>
-      <a href="https://www.snopes.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Snopes (Faktencheck)</span><span class="link-url">www.snopes.com</span></a>
-      <a href="https://de.statista.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Statista (Statistiken)</span><span class="link-url">de.statista.com</span></a>
-      <a href="https://www.wolframalpha.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Wolfram Alpha (Wissen berechnen)</span><span class="link-url">www.wolframalpha.com</span></a>
+      <a href="https://www.debeste.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 DeBeste.de (Witze &amp; Sprüche)</span><span class="link-url">www.debeste.de</span></a>
       <a href="https://www.duden.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Duden</span><span class="link-url">www.duden.de</span></a>
       <a href="https://www.dwds.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 DWDS (Wortherkunft Deutsch)</span><span class="link-url">www.dwds.de</span></a>
-      <a href="https://dict.leo.org/german-english/" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 LEO (Wörterbuch DE/FR/EN)</span><span class="link-url">dict.leo.org/german-english/</span></a>
-      <a href="https://de.wikiquote.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Wikiquote (Zitate)</span><span class="link-url">de.wikiquote.org</span></a>
       <a href="https://floor796.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Floor796 (animiertes Wimmelbild)</span><span class="link-url">floor796.com</span></a>
+      <a href="https://dict.leo.org/german-english/" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 LEO (Wörterbuch DE/FR/EN)</span><span class="link-url">dict.leo.org/german-english/</span></a>
+      <a href="https://www.ourworldindata.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Our World in Data</span><span class="link-url">www.ourworldindata.org</span></a>
       <a href="https://radio.garden" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Radio Garden (Weltradio)</span><span class="link-url">radio.garden</span></a>
+      <a href="https://www.snopes.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Snopes (Faktencheck)</span><span class="link-url">www.snopes.com</span></a>
+      <a href="https://de.statista.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Statista (Statistiken)</span><span class="link-url">de.statista.com</span></a>
       <a href="https://web.archive.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Wayback Machine (Webseiten-Archiv)</span><span class="link-url">web.archive.org</span></a>
+      <a href="https://de.wikiquote.org" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Wikiquote (Zitate)</span><span class="link-url">de.wikiquote.org</span></a>
       <a href="https://www.witz-des-tages.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Witz des Tages</span><span class="link-url">www.witz-des-tages.de</span></a>
+      <a href="https://witze-paradies.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Witze-Paradies.de</span><span class="link-url">witze-paradies.de</span></a>
       <a href="https://witze.at/witz-des-tages" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Witze.at – Witz des Tages</span><span class="link-url">witze.at/witz-des-tages</span></a>
       <a href="https://witze.net" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Witze.net (nach Kategorien)</span><span class="link-url">witze.net</span></a>
-      <a href="https://www.debeste.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 DeBeste.de (Witze &amp; Sprüche)</span><span class="link-url">www.debeste.de</span></a>
-      <a href="https://witze-paradies.de" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Witze-Paradies.de</span><span class="link-url">witze-paradies.de</span></a>
+      <a href="https://www.wolframalpha.com" target="_blank" rel="noopener" class="link-card"><span class="link-name">😄 Wolfram Alpha (Wissen berechnen)</span><span class="link-url">www.wolframalpha.com</span></a>
     </div>
   </div>
 </main>
 <div class="footer-nav">
   <a href="index.html">🏠 Zurück zur Startseite</a>
 </div>
-<div class="version-bar">
-  🛡️ Cyber-Sicherheit · Version 3.5 · 18.06.2026 @ 11:26
-</div>
+<footer>
+  <p>
+    🛡️ Cyber-Sicherheit ·
+    <span style="color: #39c96e; font-size: 1.1rem; font-weight: bold;">Version 4.8</span>
+    &nbsp;·&nbsp; Stand: <span style="color: #39c96e; font-weight: bold;">2026-11-27</span> <span class="version-time">@ 14:59:26</span>
+  </p>
+</footer>
 <script>
 (function() {
   var inp = document.getElementById('searchInput');
@@ -400,5 +420,34 @@
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  var categoryCount = document.getElementById('categoryCount');
+  if (categoryCount) categoryCount.textContent = '(' + document.querySelectorAll('main#main > .cat-section').length + ')';
+  document.querySelectorAll('.cat-section').forEach(function (section) {
+    var heading = section.querySelector('.cat-title');
+    if (!heading) return;
+    var count = section.querySelectorAll('.link-card').length;
+    var badge = document.createElement('span');
+    badge.className = 'entry-count';
+    badge.textContent = ' (' + count + ')';
+    heading.appendChild(badge);
+  });
+  document.querySelectorAll('.sub-divider').forEach(function (divider) {
+    var count = 0;
+    var item = divider.nextElementSibling;
+    while (item && !item.classList.contains('sub-divider')) {
+      if (item.classList.contains('link-card')) count++;
+      item = item.nextElementSibling;
+    }
+    var badge = document.createElement('span');
+    badge.className = 'entry-count';
+    badge.textContent = ' (' + count + ')';
+    divider.appendChild(badge);
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
