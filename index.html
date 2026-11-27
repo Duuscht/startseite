@@ -12,7 +12,7 @@
       --accent: #58a6ff;
       --accent2: #3fb950;
       --text: #e6edf3;
-      --muted: #8b949e;
+      --muted: #39c96e;
       --danger: #f85149;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,6 +33,7 @@
     }
     h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
     .version { color: var(--muted); font-size: 0.9rem; }
+    .version-time { color: #39c96e; font-weight: 700; font-size: 0.8rem; }
 
     main {
       flex: 1;
@@ -164,6 +165,7 @@
       outline: none;
       border-color: var(--accent);
     }
+    .feedback-row input::placeholder { color: #ffd84d; }
     .feedback-box textarea {
       width: 100%;
       min-height: 90px;
@@ -182,6 +184,7 @@
       outline: none;
       border-color: var(--accent);
     }
+    .feedback-box textarea::placeholder { color: #ffd84d; }
     .feedback-send {
       width: 100%;
       background: var(--accent);
@@ -285,7 +288,7 @@
       <a href="sicher.html" class="nav-card">
         <div class="icon">🔒</div>
         <h3>Sichere Links</h3>
-        <p>Geprüfte und sichere Dienste</p>
+        <p>E-Mail, Passwörter, VPN &amp; geprüfte Dienste</p>
       </a>
 
       <a href="links.html" class="nav-card">
@@ -321,8 +324,8 @@
   <footer>
     <p>
       🛡️ Cyber-Sicherheit ·
-      <span style="color: var(--accent); font-size: 1.1rem; font-weight: bold;">Version 3.11</span>
-      · 19.06.2026 @ 11:41
+      <span style="color: #39c96e; font-size: 1.1rem; font-weight: bold;">Version 4.7</span>
+      &nbsp;·&nbsp; Stand: <span style="color: #39c96e; font-weight: bold;">2026-11-27</span> <span class="version-time">@ 14:23</span>
     </p>
   </footer>
 
@@ -407,3 +410,4 @@
     allow_google_signals: false
   });
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
