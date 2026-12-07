@@ -79,6 +79,8 @@
     }
     .phishing-content.open { max-height: 2000px; }
     .phishing-inner { padding-top: 1.25rem; }
+    .accounts-inner { line-height: 1.6; }
+    .accounts-inner p { margin-bottom: 1rem; }
 
     h3 { color: var(--text); margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
     h3:first-child { margin-top: 0; }
@@ -284,6 +286,25 @@
       </div>
     </div>
 
+    <div class="box phishing-box">
+      <h2>Was sind Benutzerkonten?</h2>
+      <button class="phishing-toggle accounts-toggle" onclick="toggleAccounts()" aria-expanded="false">
+        <span class="arrow">▼</span> Mehr erfahren
+      </button>
+
+      <div class="phishing-content" id="accounts-content">
+        <div class="phishing-inner accounts-inner">
+          <p>Viele Webseiten und Apps brauchen ein Benutzerkonto – zum Beispiel fürs Onlinebanking, für E-Mail, Onlineshopping, Spiele oder soziale Netzwerke. Zum Anmelden verwendet man meist einen Benutzernamen oder eine E-Mail-Adresse und ein Passwort. Manche Dienste bieten auch einen Passkey an. Dabei wird ein besonderer Schlüssel auf dem Gerät gespeichert. Zum Anmelden kann das Gerät zum Beispiel nach einem Fingerabdruck, dem Gesicht oder einem Gerätecode fragen.</p>
+          <p>Laptops, Tablets und Mobiltelefone lassen sich oft mit einer PIN, einem Fingerabdruck oder dem Gesicht entsperren. Eine Bildschirmsperre schützt die Daten, falls das Gerät verloren geht oder jemand es findet.</p>
+          <p>Ein gutes Passwort ist lang, schwer zu erraten und wird nur für ein Konto verwendet. Nimm keine Namen, Geburtstage oder einfachen Wörter. Eine längere Wortfolge ist oft leichter zu merken. Ein Passwortmanager kann sichere Passwörter erstellen und für dich aufbewahren.</p>
+          <p>Wenn du Passwörter auf Papier notierst, schreibe dazu, zu welcher Webseite oder App und zu welchem Benutzerkonto sie gehören. Bewahre die Liste sicher auf, sodass andere sie nicht finden können.</p>
+          <div class="tip-box"><p>Beispiel: Webseite: Beispielshop – Benutzerkonto: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="600e010d05200518010d100c054e0405">[email&#160;protected]</a> – Passwort: Beispiel-Passwort-nicht-verwenden</p></div>
+          <p>Wenn möglich, schalte die Zwei-Faktor-Anmeldung (2FA) ein. Dann kann zusätzlich zum Passwort ein zweiter Nachweis nötig sein – zum Beispiel ein Code aus einer Authenticator-App oder ein Code, den du per SMS oder E-Mail erhältst. Welche Möglichkeiten es gibt, hängt vom Dienst ab.</p>
+          <p>Falls du dein Passwort vergisst, kannst du es meist über eine hinterlegte E-Mail-Adresse oder Telefonnummer zurücksetzen. Manche Dienste bieten auch Sicherheitsfragen an. Die Antworten darauf sollten geheim bleiben und nicht leicht zu erraten sein. Halte deine Wiederherstellungsangaben aktuell und bitte bei der Einrichtung eine vertraute erwachsene Person um Hilfe.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="nav-grid">
       <a href="sicher.html" class="nav-card">
         <div class="icon">🔒</div>
@@ -308,7 +329,7 @@
   <!-- ── Feedback ganz unten (vor Footer) ── -->
   <div class="feedback-box">
     <h2>💬 Feedback & Wünsche</h2>
-    <form id="feedbackForm" action="https://formspree.io/f/xeo1234567890" method="POST">
+    <form id="feedbackForm" action="https://formspree.io/f/xzdqqdjo" method="POST">
       <div class="feedback-row">
         <input type="text" name="name" placeholder="Dein Name (optional)">
         <input type="email" name="email" placeholder="Deine E-Mail" required>
@@ -319,17 +340,18 @@
       <button type="submit" class="feedback-send" id="feedbackBtn">Absenden</button>
       <div class="feedback-status" id="feedbackStatus"></div>
     </form>
+    <p style="margin-top: 0.6rem; color: var(--muted); font-size: 0.78rem; text-align: center;">Ich kann Dir nur antworten wenn Du eine gültige E-Mail Adresse von dir angibst.</p>
   </div>
 
   <footer>
     <p>
       🛡️ Cyber-Sicherheit ·
-      <span style="color: #39c96e; font-size: 1.1rem; font-weight: bold;">Version 4.8</span>
-      &nbsp;·&nbsp; Stand: <span style="color: #39c96e; font-weight: bold;">2026-11-27</span> <span class="version-time">@ 14:59:26</span>
+      <span style="color: #39c96e; font-size: 1.1rem; font-weight: bold;">Version 5.0</span>
+      &nbsp;·&nbsp; Stand: <span style="color: #39c96e; font-weight: bold;">2026-12-07</span> <span class="version-time">@ 11:11:00</span>
     </p>
   </footer>
 
-  <script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     const quotes = [
       { text: "Die größte Schwachstelle in der IT-Sicherheit sitzt meistens vor dem Bildschirm.", author: "— Unbekannt" },
       { text: "Cybersicherheit ist kein Produkt, sondern ein Prozess.", author: "— Bruce Schneier" },
@@ -354,6 +376,13 @@
     function togglePhishing() {
       const content = document.getElementById('phishing-content');
       const btn = document.querySelector('.phishing-toggle');
+      const isOpen = content.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    }
+
+    function toggleAccounts() {
+      const content = document.getElementById('accounts-content');
+      const btn = document.querySelector('.accounts-toggle');
       const isOpen = content.classList.toggle('open');
       btn.setAttribute('aria-expanded', isOpen);
     }
@@ -410,4 +439,5 @@
     allow_google_signals: false
   });
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
